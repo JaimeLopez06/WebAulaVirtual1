@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - Aula Virtual</title>
+
+    <!-- Iconos reales -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../js/theme.js" defer></script>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Panel lateral -->
+    <aside class="sidebar">
+        <h2 class="logo">Aula Virtual</h2>
+
+        <ul class="menu">
+            <li onclick="location.href='dashboard.html'">
+                <span class="material-icons">home</span> Inicio
+            </li>
+            <li onclick="location.href='cursos.html'">
+                <span class="material-icons">school</span> Mis cursos
+            </li>
+            <li onclick="location.href='tareas.html'">
+                <span class="material-icons">assignment</span> Tareas
+            </li>
+            <li onclick="location.href='material.html'">
+                <span class="material-icons">folder</span> Material
+            </li>
+            <li class="active">
+                <span class="material-icons">person</span> Perfil
+            </li>
+            <li onclick="cerrarSesion()">
+                <span class="material-icons">logout</span> Cerrar sesión 
+            </li>
+        </ul>
+
+        <button id="darkModeBtn" class="dark-btn">
+            <span class="material-icons">dark_mode</span> Modo oscuro
+        </button>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="dashboard">
+
+        <h2 class="titulo-seccion">Mi perfil</h2>
+
+        <section class="card perfil-card">
+
+            <div class="perfil-header">
+                <span class="material-icons icono-perfil">account_circle</span>
+                <div>
+                    <h3>Alumno Ejemplo</h3>
+                    <p>alumno@escuela.com</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="perfil-info">
+                <p><strong>Edad:</strong> 10 años</p>
+                <p><strong>Curso:</strong> 5º de primaria</p>
+                <p><strong>Extraescolares inscritas:</strong></p>
+                <ul>
+                    <li>Robótica – Nivel 1</li>
+                    <li>Inglés Creativo</li>
+                    <li>Arte y Manualidades</li>
+                </ul>
+            </div>
+
+            <button class="btn-editar">Editar perfil</button>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+if (!localStorage.getItem("sesion")) {
+    location.href = "login.html";
+}
+</script>
+
+<script>
+function cerrarSesion() {
+    localStorage.removeItem("sesion");
+    location.href = "login.html";
+}
+</script>
+
+
+</body>
+</html>

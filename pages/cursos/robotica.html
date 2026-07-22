@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso - Aula Virtual</title>
+
+    <!-- Iconos reales -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../styles.css">
+    <script src="../../js/theme.js" ></script>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Panel lateral -->
+    <aside class="sidebar">
+        <h2 class="logo">Aula Virtual</h2>
+
+        <ul class="menu">
+            <li onclick="location.href='../dashboard.html'">
+                <span class="material-icons">home</span> Inicio
+            </li>
+            <li onclick="location.href='../cursos.html'">
+                <span class="material-icons">school</span> Mis cursos
+            </li>
+            <li onclick="location.href='../tareas.html'">
+                <span class="material-icons">assignment</span> Tareas
+            </li>
+            <li onclick="location.href='../material.html'">
+                <span class="material-icons">folder</span> Material
+            </li>
+            <li onclick="location.href='../perfil.html'">
+                <span class="material-icons">person</span> Perfil
+            </li>
+            <li onclick="cerrarSesion()">
+                <span class="material-icons">logout</span> Cerrar sesión 
+            </li>
+        </ul>
+
+        <button id="darkModeBtn" class="dark-btn">
+            <span class="material-icons">dark_mode</span> Modo oscuro
+        </button>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="dashboard">
+
+        <h2 class="titulo-seccion">Robótica – Nivel 1</h2>
+
+        <!-- Información del curso -->
+        <section class="card curso-info">
+            <div class="curso-header">
+                <span class="material-icons icono-curso">smart_toy</span>
+                <div>
+                    <h3>Información del curso</h3>
+                    <p>Aprende a construir robots básicos, sensores y programación inicial.</p>
+                </div>
+            </div>
+
+            <div class="barra"><div style="width: 70%;"></div></div>
+            <small>Progreso del curso: 70%</small>
+        </section>
+
+        <!-- Temario -->
+        <section class="card">
+            <h3><span class="material-icons">menu_book</span> Temario</h3>
+            <ul>
+                <li>Unidad 1: ¿Qué es un robot?</li>
+                <li>Unidad 2: Sensores y actuadores</li>
+                <li>Unidad 3: Movimiento básico</li>
+                <li>Unidad 4: Programación inicial</li>
+                <li>Unidad 5: Proyecto final</li>
+            </ul>
+        </section>
+
+        <!-- Material del curso -->
+        <section class="card">
+            <h3><span class="material-icons">folder</span> Material del curso</h3>
+            <ul>
+                <li><a href="#">PDF: Introducción a la robótica</a></li>
+                <li><a href="#">Vídeo: Sensores básicos</a></li>
+                <li><a href="#">Guía del proyecto final</a></li>
+            </ul>
+        </section>
+
+        <!-- Tareas del curso -->
+        <section class="card">
+            <h3><span class="material-icons">assignment</span> Tareas del curso</h3>
+            <ul>
+                <li>Construir un robot simple – Fecha límite: 25/07</li>
+                <li>Programar movimiento básico – Fecha límite: 28/07</li>
+                <li>Proyecto final – Fecha límite: 30/07</li>
+            </ul>
+
+            <button class="btn-entregar">Ver tareas</button>
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+if (!localStorage.getItem("sesion")) {
+    location.href = "login.html";
+}
+</script>
+
+<script>
+function cerrarSesion() {
+    localStorage.removeItem("sesion");
+    location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

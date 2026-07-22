@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Aula Virtual</title>
+
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="login-body">
+
+<div class="login-container">
+    <h2>Iniciar sesión</h2>
+
+    <input type="text" id="usuario" placeholder="Usuario">
+    <input type="password" id="password" placeholder="Contraseña">
+
+    <button onclick="login()">Entrar</button>
+
+    <p>¿No tienes cuenta? <a href="registro.html">Registrarse</a></p>
+
+    <p id="mensaje" class="error"></p>
+</div>
+
+<script>
+function login() {
+    const user = document.getElementById("usuario").value;
+    const pass = document.getElementById("password").value;
+
+    const datos = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    const existe = datos.find(u => u.usuario === user && u.password === pass);
+
+    if (existe) {
+        localStorage.setItem("sesion", user);
+        location.href = "dashboard.html";
+    } else {
+        document.getElementById("mensaje").innerText = "Usuario o contraseña incorrectos";
+    }
+}
+</script>
+
+
+</body>
+</html>

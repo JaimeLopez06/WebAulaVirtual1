@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material - Aula Virtual</title>
+
+    <!-- Iconos reales -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../js/theme.js" defer></script>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Panel lateral -->
+    <aside class="sidebar">
+        <h2 class="logo">Aula Virtual</h2>
+
+        <ul class="menu">
+            <li onclick="location.href='dashboard.html'">
+                <span class="material-icons">home</span> Inicio
+            </li>
+            <li onclick="location.href='cursos.html'">
+                <span class="material-icons">school</span> Mis cursos
+            </li>
+            <li onclick="location.href='tareas.html'">
+                <span class="material-icons">assignment</span> Tareas
+            </li>
+            <li class="active">
+                <span class="material-icons">folder</span> Material
+            </li>
+            <li onclick="location.href='perfil.html'">
+                <span class="material-icons">person</span> Perfil
+            </li>
+            <li onclick="cerrarSesion()">
+                <span class="material-icons">logout</span> Cerrar sesión 
+            </li>
+        </ul>
+
+        <button id="darkModeBtn" class="dark-btn">
+            <span class="material-icons">dark_mode</span> Modo oscuro
+        </button>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="dashboard">
+
+        <h2 class="titulo-seccion">Material del curso</h2>
+
+        <!-- Material 1 -->
+        <section class="card material-card">
+            <div class="material-header">
+                <span class="material-icons icono-material">picture_as_pdf</span>
+                <h3>PDF: Introducción a la Robótica</h3>
+            </div>
+
+            <p>Conceptos básicos, sensores, actuadores y primeros pasos.</p>
+
+            <button class="btn-descargar" onclick="location.href='material/verPDF.html'">Ver PDF</button>
+        </section>
+
+        <!-- Material 2 -->
+        <section class="card material-card">
+            <div class="material-header">
+                <span class="material-icons icono-material">movie</span>
+                <h3>Vídeo: Clase 1 de Inglés Creativo</h3>
+            </div>
+
+            <p>Actividades para mejorar vocabulario y expresión oral.</p>
+
+            <button class="btn-descargar" onclick="location.href='material/verVideo.html'">Ver vídeo</button>
+        </section>
+
+        <!-- Material 3 -->
+        <section class="card material-card">
+            <div class="material-header">
+                <span class="material-icons icono-material">brush</span>
+                <h3>Guía de Arte y Manualidades</h3>
+            </div>
+
+            <p>Ideas creativas, técnicas básicas y materiales recomendados.</p>
+
+            <button class="btn-descargar" onclick="location.href='material/verImagen.html'">ver imagen</button>
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+if (!localStorage.getItem("sesion")) {
+    location.href = "login.html";
+}
+</script>
+
+<script>
+function cerrarSesion() {
+    localStorage.removeItem("sesion");
+    location.href = "login.html";
+}
+</script>
+
+
+</body>
+</html>

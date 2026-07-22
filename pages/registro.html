@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Aula Virtual</title>
+
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="login-body">
+
+<div class="login-container">
+    <h2>Crear cuenta</h2>
+
+    <input type="text" id="usuario" placeholder="Usuario">
+    <input type="password" id="password" placeholder="Contraseña">
+
+    <button onclick="registrar()">Registrarse</button>
+
+    <p id="mensaje" class="error"></p>
+</div>
+
+<script>
+function registrar() {
+    const user = document.getElementById("usuario").value;
+    const pass = document.getElementById("password").value;
+
+    if (!user || !pass) {
+        document.getElementById("mensaje").innerText = "Rellena todos los campos";
+        return;
+    }
+
+    const datos = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    if (datos.find(u => u.usuario === user)) {
+        document.getElementById("mensaje").innerText = "Ese usuario ya existe";
+        return;
+    }
+
+    datos.push({ usuario: user, password: pass });
+    localStorage.setItem("usuarios", JSON.stringify(datos));
+
+    location.href = "login.html";
+}
+</script>
+
+
+</body>
+</html>

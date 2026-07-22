@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ver imagen - Aula Virtual</title>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <script src="../../js/theme.js" defer></script>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Panel lateral -->
+    <aside class="sidebar">
+        <h2 class="logo">Aula Virtual</h2>
+
+        <ul class="menu">
+            <li onclick="location.href='../dashboard.html'">
+                <span class="material-icons">home</span> Inicio
+            </li>
+            <li onclick="location.href='../cursos.html'">
+                <span class="material-icons">school</span> Mis cursos
+            </li>
+            <li onclick="location.href='../tareas.html'">
+                <span class="material-icons">assignment</span> Tareas
+            </li>
+            <li onclick="location.href='../material.html'">
+                <span class="material-icons">folder</span> Material
+            </li>
+            <li onclick="location.href='../perfil.html'">
+                <span class="material-icons">person</span> Perfil
+            </li>
+            <li onclick="cerrarSesion()">
+                <span class="material-icons">logout</span> Cerrar sesión 
+            </li>
+        </ul>
+
+        <button id="darkModeBtn" class="dark-btn">
+            <span class="material-icons">dark_mode</span> Modo oscuro
+        </button>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="dashboard">
+
+        <h2 class="titulo-seccion">Imagen del curso</h2>
+
+        <section class="card ver-card">
+
+            <div class="ver-header">
+                <span class="material-icons icono-ver">image</span>
+                <div>
+                    <h3>Imagen del material</h3>
+                    <p>Visualización de la imagen</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Vista de la imagen -->
+            <div class="visor-imagen">
+                <img src="../../assets/img/imagenEjemplo.jpg" alt="Imagen del curso">
+            </div>
+
+            <button class="btn-volver" onclick="history.back()">
+                <span class="material-icons">arrow_back</span> Volver
+            </button>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+if (!localStorage.getItem("sesion")) {
+    location.href = "login.html";
+}
+</script>
+
+<script>
+function cerrarSesion() {
+    localStorage.removeItem("sesion");
+    location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
+s

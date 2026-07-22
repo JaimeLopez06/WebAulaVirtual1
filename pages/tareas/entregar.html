@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entregar tarea - Aula Virtual</title>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <script src="../../js/theme.js" defer></script>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Panel lateral -->
+    <aside class="sidebar">
+        <h2 class="logo">Aula Virtual</h2>
+
+        <ul class="menu">
+            <li onclick="location.href='../dashboard.html'">
+                <span class="material-icons">home</span> Inicio
+            </li>
+            <li onclick="location.href='../cursos.html'">
+                <span class="material-icons">school</span> Mis cursos
+            </li>
+            <li onclick="location.href='../tareas.html'">
+                <span class="material-icons">assignment</span> Tareas
+            </li>
+            <li onclick="location.href='../material.html'">
+                <span class="material-icons">folder</span> Material
+            </li>
+            <li onclick="location.href='../perfil.html'">
+                <span class="material-icons">person</span> Perfil
+            </li>
+        </ul>
+
+        <button id="darkModeBtn" class="dark-btn">
+            <span class="material-icons">dark_mode</span> Modo oscuro
+        </button>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="dashboard">
+
+        <h2 class="titulo-seccion">Entregar tarea</h2>
+
+        <section class="card entregar-card">
+
+            <div class="entregar-header">
+                <span class="material-icons icono-entregar">upload_file</span>
+                <div>
+                    <h3>Robótica: Construir un robot simple</h3>
+                    <p>Fecha límite: 25/07</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <form class="form-entrega">
+
+                <label for="comentarios"><strong>Comentarios del alumno:</strong></label>
+                <textarea id="comentarios" placeholder="Escribe aquí tus comentarios..." rows="5"></textarea>
+
+                <label for="archivo"><strong>Subir archivo:</strong></label>
+                <input type="file" id="archivo">
+
+                <button type="button" class="btn-entregar" onclick="entregarTarea()">
+                    <span class="material-icons">send</span> Enviar tarea
+                </button>
+
+                <p id="mensaje" class="mensaje-exito" style="display:none;">
+                    ✔ Tarea enviada correctamente
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+function entregarTarea() {
+    const mensaje = document.getElementById("mensaje");
+    mensaje.style.display = "block";
+}
+</script>
+
+</body>
+</html>

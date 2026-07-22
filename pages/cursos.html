@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis cursos - Aula Virtual</title>
+
+    <!-- Iconos reales -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../js/theme.js" defer></script>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Panel lateral -->
+    <aside class="sidebar">
+        <h2 class="logo">Aula Virtual</h2>
+
+        <ul class="menu">
+            <li onclick="location.href='dashboard.html'">
+                <span class="material-icons">home</span> Inicio
+            </li>
+            <li class="active">
+                <span class="material-icons">school</span> Mis cursos
+            </li>
+            <li onclick="location.href='tareas.html'">
+                <span class="material-icons">assignment</span> Tareas
+            </li>
+            <li onclick="location.href='material.html'">
+                <span class="material-icons">folder</span> Material
+            </li>
+            <li onclick="location.href='perfil.html'">
+                <span class="material-icons">person</span> Perfil
+            </li>
+            <li onclick="cerrarSesion()">
+                <span class="material-icons">logout</span> Cerrar sesión 
+            </li>
+        </ul>
+
+        <button id="darkModeBtn" class="dark-btn">
+            <span class="material-icons">dark_mode</span> Modo oscuro
+        </button>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="dashboard">
+
+        <h2 class="titulo-seccion">Mis cursos</h2>
+
+        <!-- Curso 1 -->
+        <section class="card curso-card">
+            <div class="curso-header">
+                <span class="material-icons icono-curso">smart_toy</span>
+                <h3>Robótica – Nivel 1</h3>
+            </div>
+
+            <p>Aprende a construir robots básicos, sensores y programación inicial.</p>
+
+            <div class="barra"><div style="width: 70%;"></div></div>
+            <small>Progreso: 70%</small>
+
+            <button class="btn-entrar" onclick="location.href='cursos/robotica.html'">Entrar al curso</button>
+        </section>
+
+        <!-- Curso 2 -->
+        <section class="card curso-card">
+            <div class="curso-header">
+                <span class="material-icons icono-curso">translate</span>
+                <h3>Inglés Creativo</h3>
+            </div>
+
+            <p>Actividades para mejorar vocabulario, expresión oral y creatividad.</p>
+
+            <div class="barra"><div style="width: 40%;"></div></div>
+            <small>Progreso: 40%</small>
+
+            <button class="btn-entrar" onclick="location.href='cursos/ingles.html'">Entrar al curso</button>
+        </section>
+
+        <!-- Curso 3 -->
+        <section class="card curso-card">
+            <div class="curso-header">
+                <span class="material-icons icono-curso">palette</span>
+                <h3>Arte y Manualidades</h3>
+            </div>
+
+            <p>Pintura, plastilina, recortes, creatividad y expresión artística.</p>
+
+            <div class="barra"><div style="width: 90%;"></div></div>
+            <small>Progreso: 90%</small>
+
+            <button class="btn-entrar" onclick="location.href='cursos/arte.html'">Entrar al curso</button>
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+if (!localStorage.getItem("sesion")) {
+    location.href = "login.html";
+}
+</script>
+
+<script>
+function cerrarSesion() {
+    localStorage.removeItem("sesion");
+    location.href = "login.html";
+}
+</script>
+
+
+</body>
+</html>
+

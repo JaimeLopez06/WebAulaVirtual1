@@ -1,0 +1,536 @@
+/* Layout general */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+}
+
+:root {
+    --bg: #f4f4f4;
+    --text: #222;
+    --card-bg: #fff;
+    --sidebar-bg: #2a6f97;
+    --sidebar-text: #fff;
+}
+
+body.dark {
+    --bg: #1e1e1e;
+    --text: #eaeaea;
+    --card-bg: #2c2c2c;
+    --sidebar-bg: #111;
+    --sidebar-text: #eee;
+}
+
+/* Panel lateral */
+.layout {
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    padding: 20px;
+    height: 100vh;
+    position: fixed;
+}
+
+.logo {
+    margin-bottom: 30px;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+}
+
+.menu li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.menu li:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Botón modo oscuro */
+.dark-btn {
+    margin-top: 40px;
+    width: 100%;
+    padding: 12px;
+    background: #00000033;
+    border: none;
+    color: var(--sidebar-text);
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+/* Dashboard */
+.dashboard {
+    margin-left: 270px;
+    padding: 40px;
+    display: grid;
+    gap: 30px;
+}
+
+/* Tarjetas animadas */
+.card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Barra de progreso */
+.barra {
+    width: 100%;
+    height: 12px;
+    background: #ddd;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.barra div {
+    height: 100%;
+    background: #2a6f97;
+    border-radius: 6px;
+}
+
+/* Página Mis cursos */
+.titulo-seccion {
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.curso-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.curso-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.curso-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icono-curso {
+    font-size: 40px;
+    color: #2a6f97;
+}
+
+.btn-entrar {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #2a6f97;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-entrar:hover {
+    background: #1f5677;
+}
+
+/* Menú activo */
+.menu .active {
+    background: rgba(255,255,255,0.3);
+    border-radius: 6px;
+}
+
+/* Página Tareas */
+.tarea-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarea-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.tarea-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icono-tarea {
+    font-size: 40px;
+    color: #2a6f97;
+}
+
+.btn-entregar {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #2a6f97;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-entregar:hover {
+    background: #1f5677;
+}
+
+/* Página Material */
+.material-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.material-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.material-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icono-material {
+    font-size: 40px;
+    color: #2a6f97;
+}
+
+.btn-descargar {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #2a6f97;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-descargar:hover {
+    background: #1f5677;
+}
+
+/* Página Perfil */
+.perfil-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.perfil-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.perfil-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icono-perfil {
+    font-size: 60px;
+    color: #2a6f97;
+}
+
+.perfil-info ul {
+    padding-left: 20px;
+}
+
+.btn-editar {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #2a6f97;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-editar:hover {
+    background: #1f5677;
+}
+
+/* Página Entrar al curso */
+.curso-info {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.curso-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.curso-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.curso-header p {
+    margin: 0;
+}
+
+.curso-info .barra {
+    margin-top: 15px;
+}
+
+/* Página Entregar tarea */
+.entregar-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.entregar-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.entregar-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icono-entregar {
+    font-size: 50px;
+    color: #2a6f97;
+}
+
+.form-entrega {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+textarea, input[type="file"] {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.mensaje-exito {
+    margin-top: 15px;
+    color: green;
+    font-weight: bold;
+}
+
+/* Página Ver material */
+.ver-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ver-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.ver-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icono-ver {
+    font-size: 50px;
+    color: #2a6f97;
+}
+
+.visor {
+    width: 100%;
+    height: 600px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.btn-volver {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #2a6f97;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-volver:hover {
+    background: #1f5677;
+}
+ 
+/* Página Ver vídeo */
+.visor-video {
+    width: 100%;
+    height: 500px;
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.visor-video iframe {
+    width: 100%;
+    height: 100%;
+}
+
+/* Página Ver imagen */
+.visor-imagen {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.visor-imagen img {
+    max-width: 100%;
+    max-height: 600px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* LOGIN */
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #eef2f3;
+}
+
+.login-container {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    width: 350px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #2a6f97;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.login-container button:hover {
+    background: #1f5677;
+}
+
+.error {
+    color: red;
+    margin-top: 15px;
+}
+
+/* Página principal (index) */
+.landing-body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Hero section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.4),
+        rgba(0, 0, 0, 0.4)
+    ),
+    url('../assets/img/portada.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Botón azul */
+.btn-primary {
+    background: #2a6f97;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1f5677;
+}
+
+/* Botón blanco */
+.btn-secondary {
+    background: white;
+    color: #2a6f97;
+}
+
+.btn-secondary:hover {
+    background: #e6e6e6;
+}
+
+/* Footer */
+.landing-footer {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 1rem;
+}
